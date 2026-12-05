@@ -6,5 +6,7 @@ spectrum.csv
 candidates.csv
 *.iq
 *.cfile
+*.cf32
+results/
 *.wav
 .DS_Store

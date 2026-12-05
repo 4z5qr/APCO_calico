@@ -39,6 +39,17 @@ Arguments: center MHz, sample rate MS/s, SoapySDR device args.
 
 Produces `spectrum.csv` (all FFT bins) and `candidates.csv` (regions above a local noise floor). `relative_db` and `snr_proxy_db` are **not calibrated dBm or receiver SNR**.
 
+## Replay a CF32 capture
+
+```bash
+./build/p25scanner --replay path/to/capture.cf32 867.5 5
+ctest --test-dir build --output-on-failure
+```
+
+Use the center frequency in MHz and sample rate in MS/s from the capture metadata. The input is headerless little-endian float32 with interleaved I and Q. Replay uses the CLI spectrum and candidate algorithms on all complete 8192-sample frames and writes the same two CSVs into the current directory. It reports any unused whole samples at the end and rejects files with a truncated sample, non-finite values, or fewer than 8192 samples.
+
+CTest registers the replay checks when Python 3 is available at configure time. Replay and its tests run without attached SDR hardware. The build requires the dependencies above.
+
 ## Caveats / next milestone
 
 - CLI has no protocol classification, persistent detection or sweep; the GUI prototype is described below.
@@ -84,4 +95,4 @@ Each GUI scan creates `results/<UTC_timestamp>_<id>/` containing:
 
 All metadata and logs are UTF-8 CSV with headers and CSV-escaped text. Time stamps use UTC ISO 8601. The raw IQ payload is intentionally binary. Upload a zipped run directory to compare regressions.
 
-Limitations: no automated pass/fail baseline, no per-channel occupancy intervals yet, no P25 modulation classification, and no complete FFT-bin CSV export from the GUI. The logged peak excess is a *relative noise-floor proxy*, not calibrated RF SNR.
+Limitations: automated replay checks cover CLI CSV output, while GUI session validation and per-channel occupancy intervals are pending, no P25 modulation classification, and no complete FFT-bin CSV export from the GUI. The logged peak excess is a *relative noise-floor proxy*, not calibrated RF SNR.

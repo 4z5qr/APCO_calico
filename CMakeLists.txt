@@ -16,3 +16,17 @@ foreach(target p25scanner p25scanner_gui)
   target_compile_options(${target} PRIVATE -O3 -Wall -Wextra)
 endforeach()
 target_link_libraries(p25scanner_gui PRIVATE Qt5::Widgets)
+
+include(CTest)
+if(BUILD_TESTING)
+  find_package(Python3 QUIET COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    foreach(case spectrum invalid)
+      add_test(NAME replay_${case}
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/replay.py
+                $<TARGET_FILE:p25scanner> ${case})
+    endforeach()
+  else()
+    message(STATUS "Python 3 unavailable; CF32 replay tests will not be registered")
+  endif()
+endif()
