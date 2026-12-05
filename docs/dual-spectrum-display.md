@@ -33,4 +33,4 @@ Unobserved gaps are rendered distinctly (gray/hatched), not as quiet spectrum. O
 Click an overview frequency to tune, inspect occupancy timeline, display discriminator levels / CQPSK constellation, and optionally validate P25 synchronization. Preserve history while retuning.
 
 ## Implementation note
-The existing v0.1 C++ scanner only outputs one averaged spectrum. This document describes the proposed UI and buffering model; no GUI or sweep implementation is included yet.
+The original v0.1 CLI only outputs one averaged spectrum. An experimental Qt GUI and repeated sweep now exist, but the overview retains only the most recent window and the waterfall updates once per dwell without retune segmentation. The full buffering model above is still proposed; see [STATUS.md](../STATUS.md).

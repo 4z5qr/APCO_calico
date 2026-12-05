@@ -2,13 +2,26 @@
 
 First milestone: LimeSDR IQ → averaged FFT → candidate signal regions.
 
-**Not yet a P25 detector or a full frequency sweep.** This prototype captures one 5 MHz window.
+**Not yet a P25 detector.** The CLI captures one 5 MHz window; the experimental GUI includes a basic repeated sweep, not yet validated on hardware.
+
+## Project documentation / Контекст проекта
+
+- [REQUIREMENTS.md](REQUIREMENTS.md) — requirements and acceptance criteria
+- [ARCHITECTURE.md](ARCHITECTURE.md) — current design direction and DSP pipeline
+- [STATUS.md](STATUS.md) — verified code state and next steps
+- [ROADMAP.md](ROADMAP.md) — milestones
+- [REGRESSION.md](REGRESSION.md) — CSV schemas, test plan and hardware smoke test
+- [KNOWN_ISSUES.md](KNOWN_ISSUES.md) — limitations and technical debt
+- [CHANGELOG.md](CHANGELOG.md) — history
+- [Observation windows](docs/observation-windows.md) and [dual display](docs/dual-spectrum-display.md) — detailed design proposals
+
+The status documents distinguish code inspection, planned work and actual hardware validation. Keep real RF recordings and logs out of the public repository.
 
 ## Ubuntu dependencies
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential cmake pkg-config libsoapysdr-dev libfftw3-dev soapysdr-tools
+sudo apt install -y build-essential cmake pkg-config libsoapysdr-dev libfftw3-dev soapysdr-tools qtbase5-dev
 SoapySDRUtil --find
 ```
 
@@ -28,7 +41,7 @@ Produces `spectrum.csv` (all FFT bins) and `candidates.csv` (regions above a loc
 
 ## Caveats / next milestone
 
-- No protocol classification, no persistent detection and no sweep over 865–870 MHz yet.
+- CLI has no protocol classification, persistent detection or sweep; the GUI prototype is described below.
 - Gain, antenna and sample rate need to be checked on actual hardware.
 - A single 5 MHz capture may lose usable spectrum at the edges; sweep with overlap.
 - The center DC artifact is masked by 8 bins.

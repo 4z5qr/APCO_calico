@@ -35,18 +35,13 @@ Also report `coverage = observed_seconds / window_seconds` to avoid misleading s
 
 Track first_seen, last_seen, total_active_seconds, activation_count, longest_burst_seconds, last_valid_p25_frame, and transitions. For dwell-scanning, report activation counts as lower bounds if transitions happen during gaps.
 
-## Event schema
-```json
-{
-  "timestamp_utc": "2026-11-13T20:00:00Z",
-  "frequency_hz": 867012500,
-  "interval_ms": 1000,
-  "coverage": "OBSERVED_ACTIVE",
-  "rf_excess_db": 12.4,
-  "p25_validated": false,
-  "receiver": "lime-rx0"
-}
+## Event schema (proposed CSV)
+```csv
+timestamp_utc,frequency_hz,interval_ms,coverage,rf_excess_db,p25_validated,receiver
+2026-11-13T20:00:00Z,145000000,1000,OBSERVED_ACTIVE,12.4,0,example-rx0
 ```
+
+Example is synthetic. CSV is the agreed readable regression format; internal storage may later use SQLite if needed. See [REGRESSION.md](../REGRESSION.md).
 
 ## Storage proposal
 - `observation_intervals`: start/end, frequency, receiver, RF state, P25 state, PSD metrics, quality flags.
